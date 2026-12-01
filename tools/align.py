@@ -92,7 +92,10 @@ for li, (sec, text) in enumerate(sections):
             chars.append({"c": c, "t": round(ts[j][0], 2)})
             j += 1
         else:
-            chars.append({"c": c, "t": round(ts[max(j - 1, 0)][1], 2)})
+            t_punct = ts[max(j - 1, 0)][1]
+            if j < len(ts):
+                t_punct = min(t_punct, ts[j][0])
+            chars.append({"c": c, "t": round(t_punct, 2)})
     result.append({
         "section": sec,
         "text": text,
